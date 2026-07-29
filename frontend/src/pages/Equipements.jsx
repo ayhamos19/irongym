@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { api, extractError } from '../api/client.js';
+import { api, extractError, UPLOADS_BASE } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import Layout from '../components/Layout.jsx';
 import { Page, PageHeader } from '../components/PageHeader.jsx';
@@ -74,7 +74,7 @@ export default function Equipements() {
               <motion.div key={e.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: (i % 6) * 0.05 }}
                 whileHover={{ y: -3, borderColor: col }} className="card !p-0 overflow-hidden">
                 {e.image ? (
-                  <img src={`/uploads/${e.image}`} alt={e.nom} className="w-full h-40 object-cover" />
+                  <img src={`${UPLOADS_BASE}/uploads/${e.image}`} alt={e.nom} className="w-full h-40 object-cover" />
                 ) : (
                   <div className="h-28 flex items-center justify-center text-5xl" style={{ background: `linear-gradient(135deg, ${col}22, ${col}11)`, color: `${col}44` }}>
                     <i className="fa-solid fa-dumbbell" />

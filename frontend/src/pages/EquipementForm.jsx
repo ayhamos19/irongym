@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api, extractError } from '../api/client.js';
+import { api, extractError, UPLOADS_BASE } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import Layout from '../components/Layout.jsx';
 import { Page } from '../components/PageHeader.jsx';
@@ -95,7 +95,7 @@ export default function EquipementForm() {
               <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files[0])} className="field-input !py-2.5" />
               {currentImage && !file && (
                 <div className="flex items-center gap-3 mt-3">
-                  <img src={`/uploads/${currentImage}`} alt="" className="h-14 rounded-lg object-cover" />
+                  <img src={`${UPLOADS_BASE}/uploads/${currentImage}`} alt="" className="h-14 rounded-lg object-cover" />
                   <span className="text-xs text-text-muted">Photo actuelle</span>
                 </div>
               )}
