@@ -23,6 +23,36 @@ const fadeUp = {
   show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.08, duration: 0.5, ease: 'easeOut' } }),
 };
 
+function PlanCard({ plan, delay = 0 }) {
+  return (
+    <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.4, delay }}
+      whileHover={{ y: -6 }}
+      className={`relative card text-center !p-8 ${plan.featured ? 'border-primary shadow-glow bg-primary/[0.06]' : ''}`}>
+      {plan.featured && (
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-black text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full">
+          Populaire
+        </div>
+      )}
+      <div className="font-display text-2xl tracking-wide mb-3">{plan.name}</div>
+      <div className="font-display text-primary leading-none">
+        <sup className="text-lg align-top mr-1">DT</sup>
+        <span className="text-6xl">{plan.price}</span>
+        <span className="text-2xl">.{plan.cents}</span>
+      </div>
+      <div className="text-text-muted text-xs mt-2 mb-6">{plan.period}</div>
+      <ul className="space-y-2.5 text-left mb-8">
+        {plan.features.map((f) => (
+          <li key={f} className="flex items-center gap-2.5 text-sm text-text-muted">
+            <i className="fa-solid fa-check text-primary text-xs" /> {f}
+          </li>
+        ))}
+      </ul>
+      <Link to="/signup" className={`btn w-full justify-center ${plan.featured ? 'btn-primary' : 'btn-outline'}`}>Choisir</Link>
+    </motion.div>
+  );
+}
+
 export default function Landing() {
   return (
     <div className="min-h-screen overflow-hidden">
@@ -112,32 +142,15 @@ export default function Landing() {
           <p className="text-text-muted mt-3">Choisissez l'abonnement qui vous correspond</p>
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-          {PLANS.map((p, i) => (
-            <motion.div key={p.name} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.4, delay: i * 0.1 }}
-              whileHover={{ y: -6 }}
-              className={`relative card text-center !p-8 ${p.featured ? 'border-primary shadow-glow' : ''}`}>
-              {p.featured && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-black text-xs font-bold px-4 py-1 rounded-full">
-                  Populaire
-                </div>
-              )}
-              <div className="font-display text-2xl tracking-wide mb-3">{p.name}</div>
-              <div className="font-display text-primary leading-none">
-                <sup className="text-lg align-top mr-1">DT</sup>
-                <span className="text-6xl">{p.price}</span>
-                <span className="text-2xl">.{p.cents}</span>
-              </div>
-              <div className="text-text-muted text-xs mt-2 mb-6">{p.period}</div>
-              <ul className="space-y-2.5 text-left mb-8">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2.5 text-sm text-text-muted">
-                    <i className="fa-solid fa-check text-primary text-xs" /> {f}
-                  </li>
-                ))}
-              </ul>
-              <Link to="/signup" className={`btn w-full justify-center ${p.featured ? 'btn-primary' : 'btn-outline'}`}>Choisir</Link>
-            </motion.div>
+          {PLANS.filter((p) => !p.featured).map((p, i) => (
+            <PlanCard key={p.name} plan={p} delay={i * 0.1} />
+          ))}
+        </div>
+        <div className="flex justify-center mt-9">
+          {PLANS.filter((p) => p.featured).map((p) => (
+            <div key={p.name} className="w-full md:w-[calc(33.333%-1.167rem)]">
+              <PlanCard plan={p} delay={0.3} />
+            </div>
           ))}
         </div>
       </section>
