@@ -14,7 +14,7 @@ const FEATURES = [
 const PLANS = [
   { name: 'Mensuel Basic', price: '70', cents: '000', period: '1 mois', features: ['Accès salle de sport', 'Vestiaires & casiers', 'Espace cardio'], featured: false },
   { name: 'Mensuel Premium', price: '180', cents: '000', period: '3 mois', features: ['Accès illimité', 'Cours collectifs inclus', 'Coaching de groupe', 'Application mobile'], featured: false },
-  { name: 'Mensuel Platinum', price: '180', cents: '000', period: '3 mois', features: ['Accès illimité', 'Cours collectifs inclus', 'Coaching de groupe', 'Application mobile'], featured: false },
+  { name: 'Mensuel Platinum', price: '300', cents: '000', period: '6 mois', features: ['Accès illimité', 'Cours collectifs inclus', 'Coaching de groupe', 'Application mobile'], featured: false },
   { name: 'Annuel VIP', price: '550', cents: '000', period: '1 an', features: ['Accès illimité 1 an', 'Coach personnel inclus', 'Accès spa & sauna', 'Bilan de forme offert'], featured: true },
 ];
 
