@@ -1,11 +1,11 @@
 import { Router } from 'express';
 import { pool } from '../config/db.js';
 import { requireLogin, requireAdmin } from '../middleware/auth.js';
+import { ah } from '../middleware/asyncHandler.js';
 
 const router = Router();
 
-// GET /api/cours — list (upcoming, active) with filters
-router.get('/', requireLogin, async (req, res) => {
+router.get('/', requireLogin, ah(async (req, res) => {
   const { search = '', categorie = '' } = req.query;
   const where = ['c.actif = 1', 'c.date_heure > NOW()'];
   const params = [];
@@ -19,10 +19,9 @@ router.get('/', requireLogin, async (req, res) => {
   );
   const [mine] = await pool.query('SELECT cours_id FROM inscriptions_cours WHERE user_id=?', [req.auth.id]);
   res.json({ cours, mesInscriptions: mine.map((r) => r.cours_id) });
-});
+}));
 
-// GET /api/cours/:id — detail
-router.get('/:id', requireLogin, async (req, res) => {
+router.get('/:id', requireLogin, ah(async (req, res) => {
   const id = Number(req.params.id);
   const [[c]] = await pool.query(
     `SELECT c.*, (SELECT COUNT(*) FROM inscriptions_cours WHERE cours_id=c.id) AS inscrits FROM cours c WHERE c.id=?`,
@@ -41,10 +40,9 @@ router.get('/:id', requireLogin, async (req, res) => {
     inscrits = rows;
   }
   res.json({ cours: c, isInscrit: !!chk, participants: inscrits });
-});
+}));
 
-// POST /api/cours (admin) — create
-router.post('/', requireLogin, requireAdmin, async (req, res) => {
+router.post('/', requireLogin, requireAdmin, ah(async (req, res) => {
   const { titre, description, coach, categorie, capacite_max, duree_minutes, date_heure } = req.body || {};
   const errors = [];
   if (!titre) errors.push('Le titre est obligatoire.');
@@ -57,10 +55,9 @@ router.post('/', requireLogin, requireAdmin, async (req, res) => {
     [titre, description || '', coach, categorie || 'autre', Number(capacite_max) || 20, Number(duree_minutes) || 60, date_heure]
   );
   res.status(201).json({ id: result.insertId, message: 'Cours ajouté avec succès ! 🎉' });
-});
+}));
 
-// PUT /api/cours/:id (admin) — update
-router.put('/:id', requireLogin, requireAdmin, async (req, res) => {
+router.put('/:id', requireLogin, requireAdmin, ah(async (req, res) => {
   const id = Number(req.params.id);
   const [[c]] = await pool.query('SELECT * FROM cours WHERE id=?', [id]);
   if (!c) return res.status(404).json({ error: 'Cours introuvable.' });
@@ -73,16 +70,14 @@ router.put('/:id', requireLogin, requireAdmin, async (req, res) => {
     [titre, description || '', coach, categorie || 'autre', Number(capacite_max) || 20, Number(duree_minutes) || 60, date_heure, actif ? 1 : 0, id]
   );
   res.json({ message: 'Cours modifié avec succès ! ✅' });
-});
+}));
 
-// DELETE /api/cours/:id (admin)
-router.delete('/:id', requireLogin, requireAdmin, async (req, res) => {
+router.delete('/:id', requireLogin, requireAdmin, ah(async (req, res) => {
   await pool.query('DELETE FROM cours WHERE id=?', [Number(req.params.id)]);
   res.json({ message: 'Cours supprimé.' });
-});
+}));
 
-// POST /api/cours/:id/inscrire
-router.post('/:id/inscrire', requireLogin, async (req, res) => {
+router.post('/:id/inscrire', requireLogin, ah(async (req, res) => {
   const id = Number(req.params.id);
   const [[c]] = await pool.query('SELECT * FROM cours WHERE id=? AND actif=1', [id]);
   if (!c) return res.status(404).json({ error: 'Cours introuvable.' });
@@ -96,12 +91,11 @@ router.post('/:id/inscrire', requireLogin, async (req, res) => {
   } catch {
     res.status(409).json({ error: 'Vous êtes déjà inscrit.' });
   }
-});
+}));
 
-// DELETE /api/cours/:id/inscrire — desinscrit
-router.delete('/:id/inscrire', requireLogin, async (req, res) => {
+router.delete('/:id/inscrire', requireLogin, ah(async (req, res) => {
   await pool.query('DELETE FROM inscriptions_cours WHERE user_id=? AND cours_id=?', [req.auth.id, Number(req.params.id)]);
   res.json({ message: 'Vous avez été désinscrit du cours.' });
-});
+}));
 
 export default router;

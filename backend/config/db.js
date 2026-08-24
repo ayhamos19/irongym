@@ -9,9 +9,16 @@ export const pool = mysql.createPool({
   database: process.env.DB_NAME || 'irongym',
   port: process.env.DB_PORT || 3306,
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: 5,
   queueLimit: 0,
+  connectTimeout: 15000,
   decimalNumbers: true,
+});
+
+// Log pool-level errors instead of letting them crash the process (e.g. a brief
+// network blip to a remote host like Clever Cloud/db4free).
+pool.on('error', (err) => {
+  console.error('MySQL pool error (non-fatal):', err.message);
 });
 
 // Ensure profile columns / role enum exist (mirrors legacy PHP migration helper)

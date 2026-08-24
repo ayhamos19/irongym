@@ -2,6 +2,7 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { pool } from '../config/db.js';
 import { signToken, requireLogin } from '../middleware/auth.js';
+import { ah } from '../middleware/asyncHandler.js';
 
 const router = Router();
 
@@ -18,7 +19,7 @@ function publicUser(u) {
   return rest;
 }
 
-router.post('/login', async (req, res) => {
+router.post('/login', ah(async (req, res) => {
   const { email, password } = req.body || {};
   if (!email || !password) return res.status(400).json({ error: 'Veuillez remplir tous les champs.' });
 
@@ -31,9 +32,9 @@ router.post('/login', async (req, res) => {
   const token = signToken(user);
   res.cookie('irongym_token', token, COOKIE_OPTS);
   res.json({ user: publicUser(user), token, message: `Bienvenue, ${user.prenom} ! 💪` });
-});
+}));
 
-router.post('/signup', async (req, res) => {
+router.post('/signup', ah(async (req, res) => {
   const {
     nom, prenom, email, telephone, date_naissance, sexe, objectif, password, confirm,
   } = req.body || {};
@@ -64,17 +65,17 @@ router.post('/signup', async (req, res) => {
   const token = signToken(user);
   res.cookie('irongym_token', token, COOKIE_OPTS);
   res.status(201).json({ user: publicUser(user), token, message: `Bienvenue chez IronGym, ${prenom} ! 🎉` });
-});
+}));
 
 router.post('/logout', (req, res) => {
   res.clearCookie('irongym_token');
   res.json({ ok: true });
 });
 
-router.get('/me', requireLogin, async (req, res) => {
+router.get('/me', requireLogin, ah(async (req, res) => {
   const [rows] = await pool.query('SELECT * FROM users WHERE id = ?', [req.auth.id]);
   if (!rows[0]) return res.status(404).json({ error: 'Utilisateur introuvable.' });
   res.json({ user: publicUser(rows[0]) });
-});
+}));
 
 export default router;

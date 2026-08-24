@@ -2,12 +2,12 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { pool } from '../config/db.js';
 import { requireLogin, requireAdmin } from '../middleware/auth.js';
+import { ah } from '../middleware/asyncHandler.js';
 
 const router = Router();
 const strip = (u) => { if (!u) return u; const { password, ...rest } = u; return rest; };
 
-// GET /api/membres  (admin) — list with filters
-router.get('/', requireLogin, requireAdmin, async (req, res) => {
+router.get('/', requireLogin, requireAdmin, ah(async (req, res) => {
   const { search = '', role = '', objectif = '' } = req.query;
   const where = [];
   const params = [];
@@ -25,10 +25,9 @@ router.get('/', requireLogin, requireAdmin, async (req, res) => {
 
   const [rows] = await pool.query(sql, params);
   res.json({ membres: rows.map(strip) });
-});
+}));
 
-// GET /api/membres/:id  (admin) — detail + cours + abonnements
-router.get('/:id', requireLogin, requireAdmin, async (req, res) => {
+router.get('/:id', requireLogin, requireAdmin, ah(async (req, res) => {
   const id = Number(req.params.id);
   const [[m]] = await pool.query('SELECT * FROM users WHERE id=?', [id]);
   if (!m) return res.status(404).json({ error: 'Membre introuvable.' });
@@ -41,10 +40,9 @@ router.get('/:id', requireLogin, requireAdmin, async (req, res) => {
     [id]
   );
   res.json({ membre: strip(m), cours, abonnements: abos });
-});
+}));
 
-// PUT /api/membres/:id (admin) — edit
-router.put('/:id', requireLogin, requireAdmin, async (req, res) => {
+router.put('/:id', requireLogin, requireAdmin, ah(async (req, res) => {
   const id = Number(req.params.id);
   const [[m]] = await pool.query('SELECT * FROM users WHERE id=?', [id]);
   if (!m) return res.status(404).json({ error: 'Membre introuvable.' });
@@ -81,10 +79,9 @@ router.put('/:id', requireLogin, requireAdmin, async (req, res) => {
     );
   }
   res.json({ message: 'Membre modifié avec succès ! ✅' });
-});
+}));
 
-// DELETE /api/membres/:id (admin)
-router.delete('/:id', requireLogin, requireAdmin, async (req, res) => {
+router.delete('/:id', requireLogin, requireAdmin, ah(async (req, res) => {
   const id = Number(req.params.id);
   if (id === req.auth.id) return res.status(400).json({ error: 'Vous ne pouvez pas vous supprimer vous-même.' });
 
@@ -97,6 +94,6 @@ router.delete('/:id', requireLogin, requireAdmin, async (req, res) => {
 
   await pool.query('DELETE FROM users WHERE id=?', [id]);
   res.json({ message: 'Membre supprimé.' });
-});
+}));
 
 export default router;

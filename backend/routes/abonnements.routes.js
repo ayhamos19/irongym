@@ -2,10 +2,11 @@ import { Router } from 'express';
 import crypto from 'crypto';
 import { pool } from '../config/db.js';
 import { requireLogin } from '../middleware/auth.js';
+import { ah } from '../middleware/asyncHandler.js';
 
 const router = Router();
 
-router.get('/', requireLogin, async (req, res) => {
+router.get('/', requireLogin, ah(async (req, res) => {
   const [abos] = await pool.query('SELECT * FROM abonnements WHERE actif=1 ORDER BY prix ASC');
   const [[monAbo]] = await pool.query(
     `SELECT ma.*, a.nom as abo_nom, a.description FROM membres_abonnements ma JOIN abonnements a ON a.id=ma.abonnement_id WHERE ma.user_id=? AND ma.statut='actif' ORDER BY ma.date_fin DESC LIMIT 1`,
@@ -24,17 +25,15 @@ router.get('/', requireLogin, async (req, res) => {
     );
   }
   res.json({ abonnements: abos, monAbonnement: monAbo || null, historique: history });
-});
+}));
 
-// GET /api/abonnements/:id — for payment summary
-router.get('/:id', requireLogin, async (req, res) => {
+router.get('/:id', requireLogin, ah(async (req, res) => {
   const [[abo]] = await pool.query('SELECT * FROM abonnements WHERE id=? AND actif=1', [Number(req.params.id)]);
   if (!abo) return res.status(404).json({ error: 'Cette formule est introuvable ou inactive.' });
   res.json({ abonnement: abo });
-});
+}));
 
-// POST /api/abonnements/:id/payer — process a (simulated) card payment
-router.post('/:id/payer', requireLogin, async (req, res) => {
+router.post('/:id/payer', requireLogin, ah(async (req, res) => {
   if (['admin', 'subadmin'].includes(req.auth.role)) {
     return res.status(403).json({ error: 'Les administrateurs ne peuvent pas acheter un abonnement.' });
   }
@@ -78,6 +77,6 @@ router.post('/:id/payer', requireLogin, async (req, res) => {
   } finally {
     conn.release();
   }
-});
+}));
 
 export default router;

@@ -1,10 +1,11 @@
 import { Router } from 'express';
 import { pool } from '../config/db.js';
 import { requireLogin, requireAdmin } from '../middleware/auth.js';
+import { ah } from '../middleware/asyncHandler.js';
 
 const router = Router();
 
-router.get('/', requireLogin, async (req, res) => {
+router.get('/', requireLogin, ah(async (req, res) => {
   const isAdmin = ['admin', 'subadmin'].includes(req.auth.role);
   const payload = { role: req.auth.role };
 
@@ -32,10 +33,9 @@ router.get('/', requireLogin, async (req, res) => {
   payload.mesInscriptionsIds = mesInscritsIds.map((r) => r.cours_id);
 
   res.json(payload);
-});
+}));
 
-// Admin overview (mirrors admin.php)
-router.get('/admin', requireLogin, requireAdmin, async (req, res) => {
+router.get('/admin', requireLogin, requireAdmin, ah(async (req, res) => {
   const [[{ n: membres }]] = await pool.query("SELECT COUNT(*) n FROM users WHERE role='membre'");
   const [[{ n: admins }]] = await pool.query("SELECT COUNT(*) n FROM users WHERE role='admin'");
   const [[{ n: subadmins }]] = await pool.query("SELECT COUNT(*) n FROM users WHERE role='subadmin'");
@@ -59,6 +59,6 @@ router.get('/admin', requireLogin, requireAdmin, async (req, res) => {
     recentUsers,
     recentAbos,
   });
-});
+}));
 
 export default router;

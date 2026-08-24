@@ -3,11 +3,12 @@ import bcrypt from 'bcryptjs';
 import { pool } from '../config/db.js';
 import { requireLogin } from '../middleware/auth.js';
 import { upload } from '../middleware/upload.js';
+import { ah } from '../middleware/asyncHandler.js';
 
 const router = Router();
 const strip = (u) => { if (!u) return u; const { password, ...rest } = u; return rest; };
 
-router.get('/', requireLogin, async (req, res) => {
+router.get('/', requireLogin, ah(async (req, res) => {
   const [[user]] = await pool.query('SELECT * FROM users WHERE id=?', [req.auth.id]);
   const [mesCours] = await pool.query(
     `SELECT c.*, ic.date_inscription FROM cours c JOIN inscriptions_cours ic ON ic.cours_id = c.id WHERE ic.user_id = ? ORDER BY c.date_heure DESC LIMIT 5`,
@@ -18,9 +19,9 @@ router.get('/', requireLogin, async (req, res) => {
     [req.auth.id]
   );
   res.json({ user: strip(user), mesCours, mesAbonnements: mesAbos });
-});
+}));
 
-router.put('/', requireLogin, (req, res, next) => { req.uploadPrefix = `user_${req.auth.id}`; next(); }, upload.single('photo'), async (req, res) => {
+router.put('/', requireLogin, (req, res, next) => { req.uploadPrefix = `user_${req.auth.id}`; next(); }, upload.single('photo'), ah(async (req, res) => {
   const [[user]] = await pool.query('SELECT * FROM users WHERE id=?', [req.auth.id]);
   const { nom, prenom, telephone, objectif, date_naissance, sexe, password, confirm } = req.body || {};
 
@@ -50,6 +51,6 @@ router.put('/', requireLogin, (req, res, next) => { req.uploadPrefix = `user_${r
 
   const [[updated]] = await pool.query('SELECT * FROM users WHERE id=?', [req.auth.id]);
   res.json({ user: strip(updated), message: 'Profil mis à jour avec succès ! ✅' });
-});
+}));
 
 export default router;

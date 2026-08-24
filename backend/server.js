@@ -19,6 +19,16 @@ dotenv.config();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 
+// Safety net: log unexpected errors instead of letting Node crash the whole
+// process (e.g. a brief network blip to the DB). Any route that forgot to be
+// wrapped in ah() would otherwise take the entire site down for every user.
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled Rejection (server kept alive):', reason);
+});
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception (server kept alive):', err);
+});
+
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173', credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
@@ -35,10 +45,12 @@ app.use('/api/profil', profilRoutes);
 
 app.get('/api/health', (req, res) => res.json({ ok: true, name: 'IronGym API' }));
 
-// Centralized error handler (multer errors, etc.)
+// Centralized error handler — every route is wrapped in ah() so async errors
+// (DB failures, etc.) land here as a normal JSON 500 instead of crashing.
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(err.status || 500).json({ error: err.message || 'Erreur serveur.' });
+  if (res.headersSent) return next(err);
+  res.status(err.status || 500).json({ error: err.message || 'Erreur serveur, veuillez réessayer.' });
 });
 
 const PORT = process.env.PORT || 4000;
