@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Tapis de course et machines cardio">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171717"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="0.5" cy="0.5" r="0.62">
+      <stop offset="0" stop-color="#83ff2b" stop-opacity="0.17"/>
+      <stop offset="1" stop-color="#83ff2b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <rect width="800" height="600" fill="url(#spot)"/>
+  <ellipse cx="400" cy="520" rx="270" ry="22" fill="#000" opacity="0.5"/>
+  <g fill="none" stroke="#83ff2b" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 470 V330 Q262 268 330 258" stroke-width="11"/>
+    <path d="M538 470 V330 Q538 268 470 258" stroke-width="11"/>
+    <path d="M150 520 H650" stroke-width="6" stroke-opacity="0.18"/>
+  </g>
+  <g fill="#161616" stroke="#83ff2b" stroke-width="8" stroke-linejoin="round">
+    <path d="M312 172 H488 L470 262 H330 Z"/>
+    <rect x="338" y="196" width="124" height="46" rx="8" fill="#83ff2b" fill-opacity="0.16" stroke-opacity="0.6"/>
+    <path d="M330 268 L318 300 H482 L470 268 Z" stroke-opacity="0.7"/>
+  </g>
+  <g fill="none" stroke="#83ff2b" stroke-width="4" stroke-linecap="round" stroke-opacity="0.5">
+    <path d="M354 214 H386 M354 228 H414"/>
+  </g>
+  <g fill="#1a1a1a" stroke="#83ff2b" stroke-width="8" stroke-linejoin="round">
+    <rect x="304" y="300" width="192" height="172" rx="14"/>
+    <rect x="330" y="322" width="140" height="128" rx="8" fill="#101010" stroke-opacity="0.5"/>
+  </g>
+  <g fill="none" stroke="#83ff2b" stroke-width="4" stroke-linecap="round" stroke-opacity="0.3">
+    <path d="M348 356 H452 M348 384 H452 M348 412 H452"/>
+  </g>
+  <g fill="#171717" stroke="#83ff2b" stroke-width="8" stroke-linejoin="round">
+    <rect x="278" y="466" width="244" height="34" rx="16"/>
+  </g>
+  <g fill="none" stroke="#83ff2b" stroke-linecap="round" stroke-width="4" stroke-opacity="0.22">
+    <path d="M212 300 H120 M212 348 H96 M212 396 H120"/>
+    <path d="M588 300 H680 M588 348 H704 M588 396 H680"/>
+  </g>
+</svg>

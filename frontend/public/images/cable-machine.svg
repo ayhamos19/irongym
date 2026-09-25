@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Machine à poulies et poids">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171717"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="0.5" cy="0.5" r="0.62">
+      <stop offset="0" stop-color="#83ff2b" stop-opacity="0.17"/>
+      <stop offset="1" stop-color="#83ff2b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <rect width="800" height="600" fill="url(#spot)"/>
+  <ellipse cx="400" cy="520" rx="300" ry="22" fill="#000" opacity="0.5"/>
+  <g fill="none" stroke="#83ff2b" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M212 500 V120 M588 500 V120" stroke-width="12" stroke-opacity="0.8"/>
+    <path d="M212 120 H588" stroke-width="10" stroke-opacity="0.45"/>
+    <path d="M176 500 H248 M552 500 H624" stroke-width="12"/>
+    <path d="M400 130 V222" stroke-width="6" stroke-opacity="0.55"/>
+  </g>
+  <g fill="none" stroke="#83ff2b" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M340 222 H460" stroke-width="11"/>
+    <path d="M340 222 L318 258 M460 222 L482 258" stroke-width="11"/>
+    <path d="M318 258 L300 250 M482 258 L500 250" stroke-width="8" stroke-opacity="0.7"/>
+  </g>
+  <g fill="#1a1a1a" stroke="#83ff2b" stroke-width="8" stroke-linejoin="round">
+    <rect x="336" y="352" width="128" height="34" rx="16"/>
+    <path d="M366 386 V470 M434 386 V470" stroke-width="7" stroke-opacity="0.6" fill="none"/>
+    <path d="M340 470 H460" stroke-width="8" stroke-opacity="0.5" fill="none"/>
+  </g>
+  <g fill="#171717" stroke="#83ff2b" stroke-width="8" stroke-linejoin="round">
+    <rect x="596" y="290" width="62" height="200" rx="10" stroke-opacity="0.85"/>
+  </g>
+  <g fill="none" stroke="#83ff2b" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45">
+    <path d="M610 320 H644 M610 352 H644 M610 384 H644 M610 416 H644 M610 448 H644"/>
+  </g>
+  <g fill="#83ff2b" opacity="0.8">
+    <circle cx="627" cy="266" r="8"/>
+  </g>
+</svg>

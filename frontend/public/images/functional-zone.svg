@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Zone fonctionnelle : kettlebell, corde et balle de medicine">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171717"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="0.5" cy="0.5" r="0.62">
+      <stop offset="0" stop-color="#83ff2b" stop-opacity="0.17"/>
+      <stop offset="1" stop-color="#83ff2b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <rect width="800" height="600" fill="url(#spot)"/>
+  <ellipse cx="400" cy="524" rx="300" ry="22" fill="#000" opacity="0.5"/>
+  <g fill="none" stroke="#83ff2b" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6">
+    <path d="M84 452 q22 -26 44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0" stroke-width="6"/>
+    <path d="M84 500 q22 -26 44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0" stroke-width="6"/>
+  </g>
+  <g fill="#1a1a1a" stroke="#83ff2b" stroke-width="9" stroke-linejoin="round">
+    <path d="M340 430 a60 60 0 0 1 120 0" fill="none" stroke-linecap="round"/>
+    <path d="M312 430 a88 78 0 0 1 176 0 z"/>
+    <path d="M336 430 a64 58 0 0 0 128 0" fill="none" stroke-width="4" stroke-opacity="0.35"/>
+  </g>
+  <g fill="#171717" stroke="#83ff2b" stroke-width="8">
+    <circle cx="600" cy="452" r="58"/>
+  </g>
+  <g fill="none" stroke="#83ff2b" stroke-width="4" stroke-linecap="round" stroke-opacity="0.45">
+    <path d="M600 394 V510 M542 452 H658 M560 412 q40 40 80 0 M560 492 q40 -40 80 0"/>
+  </g>
+  <g fill="none" stroke="#83ff2b" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.18">
+    <path d="M400 96 V240 M340 150 H460" stroke-width="6"/>
+    <path d="M120 380 H700" stroke-width="4"/>
+  </g>
+</svg>

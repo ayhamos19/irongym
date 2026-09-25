@@ -18,6 +18,15 @@ const PLANS = [
   { name: 'Annuel VIP', price: '550', cents: '000', period: '1 an', features: ['Accès illimité 1 an', 'Coach personnel inclus', 'Accès spa & sauna', 'Bilan de forme offert'], featured: true },
 ];
 
+const GALLERY = [
+  { src: '/images/bench-press.svg', title: 'Espace Musculation', text: 'Bancs, barres Olympic et charges séparées' },
+  { src: '/images/dumbbells.svg', title: 'Haltères', text: 'Du 2,5 kg au 30 kg, par paires' },
+  { src: '/images/barbell.svg', title: 'Barres & Disques', text: 'Disques bumper jusqu’à 25 kg' },
+  { src: '/images/cable-machine.svg', title: 'Machine à Poulies', text: 'Tirages, curls et étirements assistés' },
+  { src: '/images/treadmill.svg', title: 'Espace Cardio', text: 'Tapis de course, rameurs et vélos' },
+  { src: '/images/functional-zone.svg', title: 'Zone Fonctionnelle', text: 'Kettlebells, cordes et balles de medicine' },
+];
+
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.08, duration: 0.5, ease: 'easeOut' } }),
@@ -63,6 +72,7 @@ export default function Landing() {
         <img src="/irongym-logo.png" alt="IronGym" className="h-11 object-contain" />
         <div className="hidden md:flex items-center gap-8">
           <a href="#features" className="text-sm text-text-muted hover:text-text transition-colors">Fonctionnalités</a>
+          <a href="#galerie" className="text-sm text-text-muted hover:text-text transition-colors">La salle</a>
           <a href="#plans" className="text-sm text-text-muted hover:text-text transition-colors">Tarifs</a>
         </div>
         <div className="flex items-center gap-3">
@@ -131,6 +141,36 @@ export default function Landing() {
               <p className="text-text-muted text-sm leading-relaxed">{f.text}</p>
             </motion.div>
           ))}
+        </div>
+      </section>
+
+      {/* GALLERY */}
+      <section id="galerie" className="max-w-6xl mx-auto px-6 pb-28">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.5 }} className="text-center mb-16">
+          <div className="page-title text-4xl md:text-5xl">LA <span>Salle</span> en images</div>
+          <p className="text-text-muted mt-3">Matériel professionnel et espaces équipés pour chaque objectif</p>
+        </motion.div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {GALLERY.map((g, i) => {
+            const big = i === 0;
+            const wide = i >= GALLERY.length - 2;
+            return (
+              <motion.div key={g.title}
+                initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.4, delay: (i % 2) * 0.08 }}
+                whileHover={{ y: -6, borderColor: '#83ff2b' }}
+                className={`group relative overflow-hidden rounded-2xl border border-ink-border bg-ink-card shadow-card transition-colors ${big ? 'sm:col-span-2 sm:row-span-2' : ''} ${wide ? 'sm:col-span-2' : ''}`}>
+                <img src={g.src} alt={g.title} loading="lazy"
+                  className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${big ? 'h-64 sm:h-[408px]' : 'h-48'}`} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent opacity-90 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute bottom-0 left-0 right-0 p-5">
+                  <div className="font-display text-lg tracking-wide text-white">{g.title}</div>
+                  <div className="text-xs text-white/70 mt-1">{g.text}</div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
