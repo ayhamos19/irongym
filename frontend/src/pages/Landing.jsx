@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Flash from '../components/Flash.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import Gym3D from '../components/Gym3D.jsx';
 
 const FEATURES = [
   { icon: 'fa-dumbbell', title: 'Équipements Premium', text: 'Machines de dernière génération, entretenues régulièrement pour des entraînements optimaux.' },
@@ -132,6 +133,7 @@ export default function Landing() {
           ))}
         </motion.div>
       </section>
+      <Gym3D />
 
       {/* FEATURES */}
       <section id="features" className="max-w-6xl mx-auto px-6 py-28">
