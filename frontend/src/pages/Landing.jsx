@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Flash from '../components/Flash.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
 const FEATURES = [
   { icon: 'fa-dumbbell', title: 'Équipements Premium', text: 'Machines de dernière génération, entretenues régulièrement pour des entraînements optimaux.' },
@@ -63,6 +64,12 @@ function PlanCard({ plan, delay = 0 }) {
 }
 
 export default function Landing() {
+  const { enterAsVisitor } = useAuth();
+
+  const enterVisitorMode = () => {
+    enterAsVisitor();
+  };
+
   return (
     <div className="min-h-screen overflow-hidden">
       <Flash />
@@ -76,6 +83,7 @@ export default function Landing() {
           <a href="#plans" className="text-sm text-text-muted hover:text-text transition-colors">Tarifs</a>
         </div>
         <div className="flex items-center gap-3">
+          <Link to="/cours" onClick={enterVisitorMode} className="btn btn-outline btn-sm"><i className="fa-solid fa-eye" /> Visiteur</Link>
           <Link to="/login" className="btn btn-outline btn-sm">Se connecter</Link>
           <Link to="/signup" className="btn btn-primary btn-sm"><i className="fa-solid fa-fire" /> Rejoindre</Link>
         </div>
@@ -107,6 +115,9 @@ export default function Landing() {
         <motion.div initial="hidden" animate="show" custom={3} variants={fadeUp} className="relative z-10 flex flex-wrap gap-4 justify-center mt-10">
           <Link to="/signup" className="btn btn-primary !px-8 !py-3.5 !text-base">
             <i className="fa-solid fa-dumbbell" /> Commencer maintenant
+          </Link>
+          <Link to="/equipements" onClick={enterVisitorMode} className="btn btn-outline !px-8 !py-3.5 !text-base">
+            <i className="fa-solid fa-eye" /> Voir les équipements
           </Link>
           <a href="#features" className="btn btn-outline !px-8 !py-3.5 !text-base">En savoir plus</a>
         </motion.div>

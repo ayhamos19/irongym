@@ -29,12 +29,12 @@ export default function App() {
       <Route path="/dashboard" element={<RequireAuth><Dashboard /></RequireAuth>} />
       <Route path="/profil" element={<RequireAuth><Profil /></RequireAuth>} />
 
-      <Route path="/cours" element={<RequireAuth><Cours /></RequireAuth>} />
+      <Route path="/cours" element={<Cours />} />
       <Route path="/cours/nouveau" element={<RequireAdmin><CoursForm /></RequireAdmin>} />
-      <Route path="/cours/:id" element={<RequireAuth><CoursDetail /></RequireAuth>} />
+      <Route path="/cours/:id" element={<CoursDetail />} />
       <Route path="/cours/:id/modifier" element={<RequireAdmin><CoursForm /></RequireAdmin>} />
 
-      <Route path="/equipements" element={<RequireAuth><Equipements /></RequireAuth>} />
+      <Route path="/equipements" element={<Equipements />} />
       <Route path="/equipements/nouveau" element={<RequireAdmin><EquipementForm /></RequireAdmin>} />
       <Route path="/equipements/:id/modifier" element={<RequireAdmin><EquipementForm /></RequireAdmin>} />
 

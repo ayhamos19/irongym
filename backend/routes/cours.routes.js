@@ -1,11 +1,11 @@
 import { Router } from 'express';
 import { pool } from '../config/db.js';
-import { requireLogin, requireAdmin } from '../middleware/auth.js';
+import { requireLogin, requireAdmin, optionalAuth } from '../middleware/auth.js';
 import { ah } from '../middleware/asyncHandler.js';
 
 const router = Router();
 
-router.get('/', requireLogin, ah(async (req, res) => {
+router.get('/', optionalAuth, ah(async (req, res) => {
   const { search = '', categorie = '' } = req.query;
   const where = ['c.actif = 1', 'c.date_heure > NOW()'];
   const params = [];
@@ -17,11 +17,15 @@ router.get('/', requireLogin, ah(async (req, res) => {
      FROM cours c WHERE ${where.join(' AND ')} ORDER BY c.date_heure ASC`,
     params
   );
-  const [mine] = await pool.query('SELECT cours_id FROM inscriptions_cours WHERE user_id=?', [req.auth.id]);
+  let mine = [];
+  if (req.auth?.id) {
+    const [rows] = await pool.query('SELECT cours_id FROM inscriptions_cours WHERE user_id=?', [req.auth.id]);
+    mine = rows;
+  }
   res.json({ cours, mesInscriptions: mine.map((r) => r.cours_id) });
 }));
 
-router.get('/:id', requireLogin, ah(async (req, res) => {
+router.get('/:id', optionalAuth, ah(async (req, res) => {
   const id = Number(req.params.id);
   const [[c]] = await pool.query(
     `SELECT c.*, (SELECT COUNT(*) FROM inscriptions_cours WHERE cours_id=c.id) AS inscrits FROM cours c WHERE c.id=?`,
@@ -29,10 +33,14 @@ router.get('/:id', requireLogin, ah(async (req, res) => {
   );
   if (!c) return res.status(404).json({ error: 'Cours introuvable.' });
 
-  const [[chk]] = await pool.query('SELECT id FROM inscriptions_cours WHERE user_id=? AND cours_id=?', [req.auth.id, id]);
-
+  let chk = null;
   let inscrits = [];
-  if (['admin', 'subadmin'].includes(req.auth.role)) {
+  if (req.auth?.id) {
+    const [[row]] = await pool.query('SELECT id FROM inscriptions_cours WHERE user_id=? AND cours_id=?', [req.auth.id, id]);
+    chk = row;
+  }
+
+  if (['admin', 'subadmin'].includes(req.auth?.role)) {
     const [rows] = await pool.query(
       `SELECT u.id, u.nom, u.prenom, u.email, ic.date_inscription FROM users u JOIN inscriptions_cours ic ON ic.user_id=u.id WHERE ic.cours_id=?`,
       [id]

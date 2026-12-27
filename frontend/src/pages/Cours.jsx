@@ -8,7 +8,7 @@ import { Page, PageHeader } from '../components/PageHeader.jsx';
 import { CAT_COLORS, COURS_CATEGORIES, fmtDateTime } from '../utils/format.js';
 
 export default function Cours() {
-  const { isAdmin, showFlash } = useAuth();
+  const { user, isAdmin, showFlash } = useAuth();
   const [cours, setCours] = useState([]);
   const [mine, setMine] = useState(new Set());
   const [search, setSearch] = useState('');
@@ -60,6 +60,16 @@ export default function Cours() {
       <Page>
         <PageHeader title="COURS" highlight="COLLECTIFS" subtitle="Réservez vos cours et entraînez-vous avec nos coachs"
           action={isAdmin && <Link to="/cours/nouveau" className="btn btn-primary"><i className="fa-solid fa-plus" /> Nouveau cours</Link>} />
+
+        {!user && (
+          <div className="card mb-6 !py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-primary/30 bg-primary/[0.04]">
+            <div className="text-sm text-text-muted">
+              <i className="fa-solid fa-eye text-primary mr-2" />
+              <strong className="text-text">Mode visiteur</strong> — vous pouvez consulter les cours, sans réserver.
+            </div>
+            <Link to="/login" className="btn btn-outline btn-sm"><i className="fa-solid fa-right-to-bracket" /> Se connecter</Link>
+          </div>
+        )}
 
         <form onSubmit={onFilter} className="flex flex-wrap gap-3 mb-6">
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="🔍 Rechercher un cours..." className="field-input max-w-xs" />
@@ -114,7 +124,9 @@ export default function Cours() {
                     </div>
                   </div>
                   <div className="flex gap-2 flex-wrap">
-                    {isInscrit ? (
+                    {!user ? (
+                      <Link to="/signup" className="btn btn-primary btn-sm"><i className="fa-solid fa-user-plus" /> Créer un compte pour réserver</Link>
+                    ) : isInscrit ? (
                       <button onClick={() => toggleInscription(c)} className="btn btn-outline btn-sm"><i className="fa-solid fa-xmark" /> Se désinscrire</button>
                     ) : complet ? (
                       <button disabled className="btn btn-outline btn-sm opacity-50 cursor-not-allowed"><i className="fa-solid fa-ban" /> Complet</button>

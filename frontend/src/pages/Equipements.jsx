@@ -8,7 +8,7 @@ import { Page, PageHeader } from '../components/PageHeader.jsx';
 import { EQUIP_CAT_COLORS, ETAT_COLORS, EQUIP_CATEGORIES } from '../utils/format.js';
 
 export default function Equipements() {
-  const { isAdmin, showFlash } = useAuth();
+  const { user, isAdmin, showFlash } = useAuth();
   const [equips, setEquips] = useState([]);
   const [search, setSearch] = useState('');
   const [categorie, setCategorie] = useState('');
@@ -40,6 +40,16 @@ export default function Equipements() {
       <Page>
         <PageHeader title="NOS" highlight="ÉQUIPEMENTS" subtitle="Inventaire complet de nos machines et matériels"
           action={isAdmin && <Link to="/equipements/nouveau" className="btn btn-primary"><i className="fa-solid fa-plus" /> Ajouter un équipement</Link>} />
+
+        {!user && (
+          <div className="card mb-6 !py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-primary/30 bg-primary/[0.04]">
+            <div className="text-sm text-text-muted">
+              <i className="fa-solid fa-eye text-primary mr-2" />
+              <strong className="text-text">Mode visiteur</strong> — vous pouvez consulter les équipements.
+            </div>
+            <Link to="/signup" className="btn btn-primary btn-sm"><i className="fa-solid fa-user-plus" /> Rejoindre IronGym</Link>
+          </div>
+        )}
 
         <form onSubmit={onFilter} className="flex flex-wrap gap-3 mb-6">
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="🔍 Rechercher..." className="field-input max-w-[260px]" />

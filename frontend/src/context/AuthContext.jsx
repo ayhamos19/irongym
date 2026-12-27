@@ -6,6 +6,7 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [isVisitor, setIsVisitor] = useState(() => sessionStorage.getItem('irongym_visitor') === '1');
   const [flash, setFlash] = useState(null); // { type: 'success'|'error', message }
 
   const showFlash = useCallback((message, type = 'success') => {
@@ -25,7 +26,19 @@ export function AuthProvider({ children }) {
 
   useEffect(() => { refreshMe(); }, [refreshMe]);
 
+  const enterAsVisitor = useCallback(() => {
+    sessionStorage.setItem('irongym_visitor', '1');
+    setIsVisitor(true);
+  }, []);
+
+  const exitVisitor = useCallback(() => {
+    sessionStorage.removeItem('irongym_visitor');
+    setIsVisitor(false);
+  }, []);
+
   const login = async (email, password) => {
+    sessionStorage.removeItem('irongym_visitor');
+    setIsVisitor(false);
     const { data } = await api.post('/auth/login', { email, password });
     if (data.token) localStorage.setItem('irongym_token', data.token);
     setUser(data.user);
@@ -34,6 +47,8 @@ export function AuthProvider({ children }) {
   };
 
   const signup = async (payload) => {
+    sessionStorage.removeItem('irongym_visitor');
+    setIsVisitor(false);
     const { data } = await api.post('/auth/signup', payload);
     if (data.token) localStorage.setItem('irongym_token', data.token);
     setUser(data.user);
@@ -51,7 +66,7 @@ export function AuthProvider({ children }) {
   const isOwnerAdmin = !!user && user.role === 'admin';
 
   return (
-    <AuthContext.Provider value={{ user, setUser, loading, login, signup, logout, isAdmin, isOwnerAdmin, flash, showFlash }}>
+    <AuthContext.Provider value={{ user, setUser, loading, login, signup, logout, isAdmin, isOwnerAdmin, isVisitor, enterAsVisitor, exitVisitor, flash, showFlash }}>
       {children}
     </AuthContext.Provider>
   );

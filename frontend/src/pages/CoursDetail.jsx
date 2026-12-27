@@ -9,7 +9,7 @@ import { CAT_COLORS, fmtDate } from '../utils/format.js';
 
 export default function CoursDetail() {
   const { id } = useParams();
-  const { isAdmin, showFlash } = useAuth();
+  const { user, isAdmin, showFlash } = useAuth();
   const navigate = useNavigate();
   const [c, setC] = useState(null);
   const [isInscrit, setIsInscrit] = useState(false);
@@ -113,7 +113,12 @@ export default function CoursDetail() {
               </div>
             </div>
 
-            {isInscrit ? (
+            {!user ? (
+              <>
+                <div className="bg-primary/10 border border-primary/30 text-primary rounded-xl px-4 py-3 text-sm mb-4"><i className="fa-solid fa-eye" /> Vous consultez en mode visiteur.</div>
+                <Link to="/signup" className="btn btn-primary w-full justify-center"><i className="fa-solid fa-user-plus" /> Créer un compte pour réserver</Link>
+              </>
+            ) : isInscrit ? (
               <>
                 <div className="bg-success/10 border border-success/30 text-emerald-300 rounded-xl px-4 py-3 text-sm mb-4"><i className="fa-solid fa-circle-check" /> Vous êtes inscrit à ce cours !</div>
                 <button onClick={toggle} className="btn btn-outline w-full justify-center"><i className="fa-solid fa-xmark" /> Se désinscrire</button>

@@ -1,12 +1,12 @@
 import { Router } from 'express';
 import { pool } from '../config/db.js';
-import { requireLogin, requireAdmin } from '../middleware/auth.js';
+import { requireLogin, requireAdmin, optionalAuth } from '../middleware/auth.js';
 import { upload } from '../middleware/upload.js';
 import { ah } from '../middleware/asyncHandler.js';
 
 const router = Router();
 
-router.get('/', requireLogin, ah(async (req, res) => {
+router.get('/', optionalAuth, ah(async (req, res) => {
   const { search = '', categorie = '', etat = '' } = req.query;
   const where = [];
   const params = [];
